@@ -5,7 +5,7 @@
 1. Copie variáveis de ambiente:
 
    ```bash
-   cp .env.docker.example .env
+   cp .env.example .env
    ```
 
    Ajuste `JWT_SECRET` e, se quiser, `ALLOWED_ORIGINS`.
@@ -16,7 +16,7 @@
    docker compose up --build
    ```
 
-   A API sobe em `http://localhost:3000`, health em `GET /health`. Na primeira subida o entrypoint executa `migration:run` automaticamente (defina `SKIP_MIGRATIONS=true` se quiser desligar e rodar migrações à mão).
+   A API sobe em `http://localhost:3001`, health em `GET /health`. Na primeira subida o entrypoint executa `migration:run` automaticamente (defina `SKIP_MIGRATIONS=true` se quiser desligar e rodar migrações à mão).
 
 3. Migrações manuais (sem passar pelo entrypoint):
 

@@ -23,7 +23,12 @@ services:
       NODE_ENV: production
       PORT: "3000"
       HOST: 0.0.0.0
-      DATABASE_URL: postgresql://${POSTGRES_USER:-finan}:${POSTGRES_PASSWORD:-finan}@db:5432/${POSTGRES_DB:-finan_control}
+      # Campos separados: com DATABASE_URL, a API exige SSL fora de localhost.
+      DB_HOST: db
+      DB_PORT: "5432"
+      DB_USERNAME: ${POSTGRES_USER:-finan}
+      DB_PASSWORD: ${POSTGRES_PASSWORD:-finan}
+      DB_DATABASE: ${POSTGRES_DB:-finan_control}
       JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET in .env or shell}
       ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-}
       TRUST_PROXY: ${TRUST_PROXY:-false}
